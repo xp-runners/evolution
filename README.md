@@ -38,6 +38,16 @@ Use the following inside your *Dockerfile*. This installs the `xp` runner binary
 RUN curl -sSL https://github.com/xp-runners/evolution/releases/download/v10.0.0/xp-linux-amd64-10.0.0.tar.gz | tar xvz -C /usr/bin
 ```
 
+GitHub actions
+--------------
+Use the following in Github Actions to install the XP runners:
+
+```yaml
+- name: Install XP runners
+  shell: bash
+  run: curl -sSL https://github.com/xp-runners/evolution/releases/download/v10.0.0/xp-${RUNNER_OS,,}-amd64-10.0.0.tar.gz | tar xvz
+```
+
 Commands
 --------
 The following commands are built in:
