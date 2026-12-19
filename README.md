@@ -135,8 +135,9 @@ go build -o xp .
 GOOS=linux GOARCH=amd64 go build -o xp .
 GOOS=darwin GOARCH=arm64 go build -o xp .
 GOOS=windows GOARCH=amd64 go build -o xp.exe .
+GOOS=windows GOARCH=amd64 go build -o stty.exe ./cmd/stty
 ```
 
 ### Terminal utility for Windows
 
-Build the standalone `tput` with `go build -o tput.exe ./cmd/tput`. It supports `lines`, `cols`, and `bel`, reads one capability per line with `-S`, and prints the runner version with `-V`. When no console size is available, `lines` and `cols` print `0`.
+The Windows release includes `stty.exe`. Run `stty size` to print the console's rows and columns on one line (for example, `28 91`). If no console size is available, it prints `0 0`. This helper supports only `size` and the runner version (`--version` or `-V`). Build it on Windows with `go build -o stty.exe ./cmd/stty`.
