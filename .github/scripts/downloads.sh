@@ -28,6 +28,6 @@ ls -al "$TARGET/xp-darwin-arm64-$VERSION.tar.gz"
 echo
 echo "=> Windows (amd64)"
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "$ldflags" -o "xp.exe" .
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "$ldflags" -o "tput.exe" ./cmd/tput
-tar cvfz "$TARGET/xp-windows-amd64-$VERSION.tar.gz" xp.exe tput.exe class-main.php web-main.php
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "$ldflags" -o "stty.exe" ./cmd/stty
+tar cvfz "$TARGET/xp-windows-amd64-$VERSION.tar.gz" xp.exe stty.exe class-main.php web-main.php
 ls -al "$TARGET/xp-windows-amd64-$VERSION.tar.gz"
